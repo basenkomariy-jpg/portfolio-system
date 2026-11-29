@@ -1,0 +1,7 @@
+﻿@import "tailwindcss";
+
+/* Дизайн-токени додамо на наступному кроці (@theme). */
+
+body {
+  margin: 0;
+}
