@@ -14,7 +14,16 @@
 
 ## Токени
 
-Заповнимо далі.
+Усі токени в `@theme` у `src/app/globals.css`. Назви за роллю, не за кольором. Значення мобільні, десктоп перекриває `@media (min-width: 48rem)`. Шрифти підключені через `next/font` у `src/app/fonts.ts`. Стандартні кольори, розміри тексту й радіуси Tailwind скинуті, тож використовуй лише ці.
+
+- **Кольори (`--color-*`):** `canvas-start`, `canvas-mid`, `canvas-end` (десктоп), `canvas-mobile-start`, `canvas-mobile-mid`, `canvas-mobile-low`, `canvas-mobile-end`, `surface`, `line-decor`, `line`, `line-field`, `line-field-hover`, `accent`, `accent-hover`, `accent-active`, `on-accent`, `glass`, `glass-hover`, `glass-active`, `text`, `text-muted`, `danger`, `shadow`.
+- **Градієнти фону (`--background-image-*`):** `canvas-desktop`, `canvas-mobile`.
+- **Текст (`--text-*`, з `--line-height`, `--letter-spacing`, `--font-weight`):** `display`, `script`, `signature`, `note`, `button`, `cta`.
+- **Шрифти (`--font-*`):** `display` (Italiana), `script` (Birthstone), `body` (Inter), `ui` (Roboto). Italiana і Birthstone без кирилиці, тільки latin.
+- **Радіуси (`--radius-*`):** `control` (6px, кнопки й поля), `card` (0px).
+- **Пропорції (`--aspect-*`):** `cover`, `polaroid`, `polaroid-photo`, `torn-title`, `note`, `notebook`, `sticker`.
+- **Лише для сторінок, не для компонентів:** `--container-page` (ширина контенту), `--spacing-section` (відстань між секціями).
+- **Відступи:** окремих токенів немає, лише кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), наприклад `p-4`.
 
 ## Компоненти
 

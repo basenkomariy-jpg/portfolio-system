@@ -1,7 +1,144 @@
 ﻿@import "tailwindcss";
 
-/* Дизайн-токени додамо на наступному кроці (@theme). */
+/*
+  Дизайн-токени. Назви за роллю, не за кольором.
+  Значення тут мобільні (mobile-first); десктопні перекриття лежать
+  в @media (min-width: 48rem) нижче. Помітка [пропоз.] означає, що
+  значення запропоноване, а не взяте з макета.
+  @theme static: усі токени потрапляють у CSS, навіть поки не використані,
+  щоб їх могли читати Storybook і сторінка токенів.
+  Відступи окремо не оголошуємо: беремо кроки Tailwind 2, 3, 4, 6, 8
+  (8, 12, 16, 24, 32 px), наприклад p-4.
+*/
+@theme static {
+  /* ---------- Кольори ---------- */
+  --color-*: initial; /* стандартну палітру Tailwind скидаємо */
 
-body {
-  margin: 0;
+  /* Canvas: стопи градієнта фону. Позиції стопів у --background-image-canvas-*. */
+  --color-canvas-start: #e5e5e5; /* верх градієнта фону на десктопі */
+  --color-canvas-mid: #888888; /* середина градієнта на десктопі, 48% */
+  --color-canvas-end: #4c4c4c; /* низ градієнта на десктопі */
+  --color-canvas-mobile-start: #c9c9c9; /* верх мобільного фону, збігається з тлом між пружинками */
+  --color-canvas-mobile-mid: #b8b9ba; /* середина мобільного градієнта, 62% */
+  --color-canvas-mobile-low: #8c8c8c; /* темна точка мобільного градієнта, 88% */
+  --color-canvas-mobile-end: #e1e1e1; /* світлий низ мобільного градієнта, 98% */
+
+  --color-surface: #f4f5f7; /* поверхня: картки, аркуш блокнота, фон поля форми */
+
+  --color-line-decor: #ffffff; /* біла рамка полароїда, лише декор */
+  --color-line: #c9c9cd; /* розділювачі й рамки карток [пропоз.] */
+  --color-line-field: #767676; /* межа поля форми [пропоз.] */
+  --color-line-field-hover: #000000; /* межа поля при наведенні [пропоз.] */
+
+  --color-accent: #61001f; /* акцент: головна кнопка, контур фокуса */
+  --color-accent-hover: #7a0027; /* головна кнопка при наведенні [пропоз.] */
+  --color-accent-active: #4a0017; /* головна кнопка при натисканні [пропоз.] */
+  --color-on-accent: #ffffff; /* текст на акценті */
+
+  --color-glass: #61001f1a; /* заливка другорядних кнопок, акцент 10% */
+  --color-glass-hover: #61001f29; /* те саме при наведенні, 16% [пропоз.] */
+  --color-glass-active: #61001f38; /* те саме при натисканні, 22% [пропоз.] */
+
+  --color-text: #000000; /* основний текст */
+  --color-text-muted: #595959; /* приглушений текст, плейсхолдери, disabled [пропоз.] */
+
+  --color-danger: #c41e0a; /* помилка: текст помилки і межа поля */
+
+  --color-shadow: #00000040; /* колір тіней, 25% */
+
+  /* Градієнти фону зі стопів --color-canvas-* */
+  --background-image-canvas-desktop: linear-gradient(
+    180deg,
+    var(--color-canvas-start) 0%,
+    var(--color-canvas-mid) 48%,
+    var(--color-canvas-end) 100%
+  ); /* фон сторінки на десктопі: bg-canvas-desktop */
+  --background-image-canvas-mobile: linear-gradient(
+    180deg,
+    var(--color-canvas-mobile-start) 0%,
+    var(--color-canvas-mobile-start) 6%,
+    var(--color-canvas-mobile-mid) 62%,
+    var(--color-canvas-mobile-low) 88%,
+    var(--color-canvas-mobile-end) 98%
+  ); /* фон сторінки на мобільній: bg-canvas-mobile */
+
+  /* ---------- Розміри тексту ---------- */
+  /* Стандартні розміри скидаємо. Кожен розмір несе висоту рядка, трекінг
+     і жирність. Мобільні значення; десктоп нижче. */
+  --text-*: initial;
+
+  --text-display: 2.375rem; /* головний заголовок «Portfolio», 38px, десктоп 96px */
+  --text-display--line-height: normal;
+  --text-display--letter-spacing: 0;
+  --text-display--font-weight: 400;
+
+  --text-script: 2rem; /* рукописна назва ролі «UI/UX Designer», 32px, десктоп 48px */
+  --text-script--line-height: 2.25rem;
+  --text-script--letter-spacing: 0;
+  --text-script--font-weight: 400;
+
+  --text-signature: 1.5rem; /* рукописний підпис під фото, 24px, десктоп 36px */
+  --text-signature--line-height: 2.25rem;
+  --text-signature--letter-spacing: 0;
+  --text-signature--font-weight: 400;
+
+  --text-note: 0.875rem; /* текст нотатки, 14px, десктоп 28px */
+  --text-note--line-height: 1.375rem; /* десктоп 2.25rem */
+  --text-note--letter-spacing: 0;
+  --text-note--font-weight: 300;
+
+  --text-button: 1rem; /* текст другорядних кнопок, 16px, десктоп 22px */
+  --text-button--line-height: 1; /* висоту задає сама кнопка */
+  --text-button--letter-spacing: 0;
+  --text-button--font-weight: 200;
+
+  --text-cta: 1.5rem; /* текст головної кнопки «View my work», 24px, десктоп 32px */
+  --text-cta--line-height: 1; /* висоту задає сама кнопка */
+  --text-cta--letter-spacing: 0;
+  --text-cta--font-weight: 200;
+
+  /* ---------- Радіуси ---------- */
+  --radius-*: initial; /* стандартні радіуси Tailwind скидаємо */
+  --radius-control: 0.375rem; /* кнопки й поля, 6px: rounded-control */
+  --radius-card: 0px; /* картки: прямі кути, rounded-card */
+
+  /* ---------- Пропорції ---------- */
+  /* Мобільні значення; десктоп нижче. */
+  --aspect-cover: 4 / 3; /* обкладинка роботи [пропоз.]: aspect-cover */
+  --aspect-polaroid: 5 / 6; /* рамка полароїда, десктоп 6 / 7 */
+  --aspect-polaroid-photo: 0.88; /* видиме фото в полароїді, десктоп 0.92; оцінено на око */
+  --aspect-torn-title: 8 / 3; /* рваний аркуш під «Portfolio» */
+  --aspect-note: 7 / 6; /* нотатка з текстом, десктоп 5 / 4 */
+  --aspect-notebook: 2 / 3; /* блокнот-фон, десктоп 3 / 2 */
+  --aspect-sticker: 4 / 3; /* ілюстрація «Designing», лише десктоп */
+
+  /* ---------- Розкладка сторінки ---------- */
+  /* Лише для сторінок, не для компонентів. */
+  --container-page: 75rem; /* ширина контенту, 1200px: max-w-page */
+  --spacing-section: 4rem; /* відстань між великими секціями, 64px, десктоп 96px: gap-section */
+
+  /* ---------- Шрифти ---------- */
+  /* Гарнітури підключає next/font у src/app/fonts.ts (змінні стоять на <html>). */
+  --font-display: var(--font-italiana), serif; /* заголовок «Portfolio» (Italiana) */
+  --font-script: var(--font-birthstone), cursive; /* рукописні написи (Birthstone) */
+  --font-body: var(--font-inter), sans-serif; /* текст нотатки (Inter) */
+  --font-ui: var(--font-roboto), sans-serif; /* кнопки й поля (Roboto) */
+}
+
+/* Десктопні значення токенів (від md, 48rem) */
+@media (min-width: 48rem) {
+  :root {
+    --text-display: 6rem;
+    --text-script: 3rem;
+    --text-signature: 2.25rem;
+    --text-note: 1.75rem;
+    --text-note--line-height: 2.25rem;
+    --text-button: 1.375rem;
+    --text-cta: 2rem;
+    --aspect-polaroid: 6 / 7;
+    --aspect-polaroid-photo: 0.92;
+    --aspect-note: 5 / 4;
+    --aspect-notebook: 3 / 2;
+    --spacing-section: 6rem;
+  }
 }
