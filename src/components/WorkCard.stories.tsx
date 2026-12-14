@@ -36,7 +36,7 @@ const description = `
 ### Токени
 
 - Кольори: \`paper\`, \`glass\`, \`accent\`, \`accent-hover\`, \`text\`.
-- Текст: \`text-script\` з \`font-script\` (тип), \`text-note\` з \`font-body\` (назва), \`text-button\` з \`font-ui\` (напис внизу).
+- Текст: \`text-script\` з \`font-script\` (тип), \`text-note\` з \`font-body\` (назва), \`text-button\` з \`font-ui\` (напис внизу, вигляд як у \`Button\` \`variant="text"\`).
 - Кути: \`rounded-card\`.
 - Тінь: \`shadow-raised\`.
 - Нахил: \`rotate-card\`.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type ButtonHTMLAttributes, type MouseEvent } from "react";
+import { textLook } from "./buttonStyles";
 
 const base = "group rounded-control border font-ui focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -11,26 +12,29 @@ const textSizes = { md: "text-button", lg: "text-cta" };
 const paddings = {
   primary: { md: "px-8 py-6", lg: "px-8 py-6" },
   secondary: { md: "px-8 py-3 md:px-12", lg: "px-8 py-4 md:px-12" },
+  text: { md: "px-2 py-2", lg: "px-2 py-3" },
 };
 
 const variants = {
   primary: "cursor-pointer border-transparent text-on-accent",
   secondary:
     "cursor-pointer border-line-field bg-glass text-text shadow-raised hover:bg-glass-hover active:bg-glass-active",
+  text: `cursor-pointer border-transparent ${textLook} hover:text-accent-hover active:text-accent-active`,
 };
 
 const disabledVariants = {
   primary: "cursor-not-allowed border-transparent text-text-muted",
   secondary: "cursor-not-allowed border-line bg-surface text-text-muted",
+  text: "cursor-not-allowed border-transparent text-text-muted underline",
 };
 
 const ribbon = "absolute inset-y-0 -inset-x-4 shadow-raised";
 const ribbonColor = "bg-accent group-hover:bg-accent-hover group-active:bg-accent-active";
 
 type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
-  /** Вигляд: основна дія (`primary`) чи другорядна (`secondary`). */
+  /** Вигляд: основна дія (`primary`), другорядна (`secondary`) чи текстова (`text`). */
   variant?: keyof typeof variants;
-  /** Розмір: звичайний (`md`) чи великий (`lg`). За замовчуванням `lg` для primary, `md` для secondary. */
+  /** Розмір: звичайний (`md`) чи великий (`lg`). За замовчуванням `lg` для primary, `md` для решти. */
   size?: keyof typeof textSizes;
   /** Вимикає кнопку через `aria-disabled`: вона лишається у фокусі, але не спрацьовує. */
   disabled?: boolean;

@@ -32,7 +32,7 @@
 
 Лежать у `src/components/`, історія поруч (`*.stories.tsx`). Повний опис пропсів і станів: сторінка docs у Storybook.
 
-- **Button** (`@/components/Button`): дія на сторінці чи у формі. `variant`: `primary` (головна) або `secondary`; `size`: `md`, `lg`; `disabled` разом із `disabledReason`. Для переходу на іншу сторінку не брати.
+- **Button** (`@/components/Button`): дія на сторінці чи у формі. `variant`: `primary` (головна), `secondary` або `text` (підкреслений текст без плашки, як «View project» на картці); `size`: `md`, `lg`; `disabled` разом із `disabledReason`. Для переходу на іншу сторінку не брати.
 - **FormField** (`@/components/FormField`): текстове поле з підписом, один рядок. `label` обов'язковий; `error` разом з `errorText`; `disabled`; решта атрибутів `<input>` як є.
 - **WorkCard** (`@/components/WorkCard`): картка роботи, уся є посиланням на кейс. `cover` (з `src/assets`), `category` (рукописна, лише латиниця), `title`, `href` обов'язкові; `linkLabel`; `tilt`: `left` або `right`. Класти на `paper-grid`, кнопку під картками ставити у звичайному потоці.
 

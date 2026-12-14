@@ -8,8 +8,8 @@ const description = `
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`variant\` | \`primary\`, \`secondary\` | \`primary\` |
-| \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`lg\` для primary, \`md\` для secondary |
+| \`variant\` | \`primary\`, \`secondary\`, \`text\` | \`primary\` |
+| \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`lg\` для primary, \`md\` для решти |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
 | \`type\` | \`button\`, \`submit\`, \`reset\` | \`button\` |
@@ -20,14 +20,15 @@ const description = `
 
 - **primary**: головна дія. Дві перехрещені стрічки \`accent\` з тінню, текст \`on-accent\`.
 - **secondary**: другорядна дія. Скляна плашка \`glass\` з рамкою \`line-field\` і тінню, текст \`text\`.
+- **text**: найтихіша дія. Без плашки, підкреслений текст \`accent\`, як «View project» на \`WorkCard\`.
 
 ### Стани
 
 - **default**: вигляд варіанта.
-- **hover**: у primary стрічки \`accent-hover\`, у secondary заливка \`glass-hover\`.
-- **active** (натискання): \`accent-active\` або \`glass-active\`.
+- **hover**: у primary стрічки \`accent-hover\`, у secondary заливка \`glass-hover\`, у text колір \`accent-hover\`.
+- **active** (натискання): \`accent-active\` або \`glass-active\` (у text колір \`accent-active\`).
 - **focus**: контур \`accent\` з відступом від краю, видно лише під час роботи з клавіатури. Натисніть Tab.
-- **disabled**: текст \`text-muted\`; стрічки primary стають \`line\`, secondary стає \`surface\` з межею \`line\`. Кнопка має \`aria-disabled\`, а не атрибут \`disabled\`, тому лишається у фокусі. Натискання й відправлення форми заблоковані. Пояснення \`disabledReason\` показується під кнопкою і зв'язане з нею через \`aria-describedby\`.
+- **disabled**: текст \`text-muted\`; стрічки primary стають \`line\`, secondary стає \`surface\` з межею \`line\`; text лишається підкресленим. Кнопка має \`aria-disabled\`, а не атрибут \`disabled\`, тому лишається у фокусі. Натискання й відправлення форми заблоковані. Пояснення \`disabledReason\` показується під кнопкою і зв'язане з нею через \`aria-describedby\`.
 
 ### Токени
 
@@ -42,12 +43,13 @@ const description = `
 
 - primary: одна головна дія в блоці.
 - secondary: додаткові дії поруч із головною.
+- text: легка дія всередині блока, яка не повинна сперечатися з головною.
 - Вимкнений стан: коли дія тимчасово недоступна і є що пояснити. Завжди передавайте \`disabledReason\`.
 
 ### Коли не використовувати
 
 - Для переходу на іншу сторінку: це посилання, а не кнопка.
-- На темній нижній частині фону сторінки: рамка й текст secondary та контур фокуса там читаються погано.
+- На темній нижній частині фону сторінки: рамка й текст secondary, текст text та контур фокуса там читаються погано.
 
 ### Як брати в код
 
@@ -62,6 +64,8 @@ import { Button } from "@/components/Button";
 \`\`\`
 `;
 
+const labels = { primary: "View my work", secondary: "Contact me", text: "View project" };
+
 const meta = {
   title: "Components/Button",
   component: Button,
@@ -70,7 +74,7 @@ const meta = {
     docs: { description: { component: description } },
   },
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary"] },
+    variant: { control: "select", options: ["primary", "secondary", "text"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
@@ -84,7 +88,7 @@ const meta = {
   // Напис як у макеті: свій для кожного варіанта, поки в Controls не введено інший.
   render: ({ children, ...args }) => (
     <div className="bg-surface p-8">
-      <Button {...args}>{children || (args.variant === "secondary" ? "Contact me" : "View my work")}</Button>
+      <Button {...args}>{children || labels[args.variant ?? "primary"]}</Button>
     </div>
   ),
 } satisfies Meta<typeof Button>;

@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { type ComponentProps } from "react";
+import { textLook } from "./buttonStyles";
 
 // Відступ p-4 дає білі поля навколо обкладинки. Контур фокуса стоїть усередині
 // цих полів, тому його контраст не залежить від фону сторінки під карткою.
@@ -47,7 +48,7 @@ export function WorkCard({
       <div className="flex flex-col gap-2 px-2">
         <p className="font-script text-script">{category}</p>
         <h3 className="font-body text-note wrap-anywhere">{title}</h3>
-        <span className="self-end font-ui text-button text-accent underline group-hover:text-accent-hover">
+        <span className={`self-end font-ui text-button ${textLook} group-hover:text-accent-hover`}>
           {linkLabel}
         </span>
       </div>
