@@ -1,0 +1,98 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення беруться зі змінних `@theme` у `src/app/globals.css`. Тут їх не вписано: змінив токен у `@theme`, і ця сторінка оновилась сама.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas (десктоп)" subtitle="canvas-start, canvas-mid, canvas-end" colors={{ start: 'var(--color-canvas-start)', mid: 'var(--color-canvas-mid)', end: 'var(--color-canvas-end)' }} />
+  <ColorItem title="canvas (мобільна)" subtitle="canvas-mobile-start, -mid, -low, -end" colors={{ start: 'var(--color-canvas-mobile-start)', mid: 'var(--color-canvas-mobile-mid)', low: 'var(--color-canvas-mobile-low)', end: 'var(--color-canvas-mobile-end)' }} />
+  <ColorItem title="surface" subtitle="Картки, аркуш, фон поля" colors={{ surface: 'var(--color-surface)' }} />
+  <ColorItem title="line" subtitle="Лінії й рамки" colors={{ 'line-decor': 'var(--color-line-decor)', line: 'var(--color-line)', 'line-field': 'var(--color-line-field)', 'line-field-hover': 'var(--color-line-field-hover)' }} />
+  <ColorItem title="accent" subtitle="Головна кнопка, фокус" colors={{ accent: 'var(--color-accent)', 'accent-hover': 'var(--color-accent-hover)', 'accent-active': 'var(--color-accent-active)', 'on-accent': 'var(--color-on-accent)' }} />
+  <ColorItem title="glass" subtitle="Другорядні кнопки" colors={{ glass: 'var(--color-glass)', 'glass-hover': 'var(--color-glass-hover)', 'glass-active': 'var(--color-glass-active)' }} />
+  <ColorItem title="text" subtitle="Текст" colors={{ text: 'var(--color-text)', 'text-muted': 'var(--color-text-muted)' }} />
+  <ColorItem title="danger" subtitle="Помилка" colors={{ danger: 'var(--color-danger)' }} />
+  <ColorItem title="shadow" subtitle="Тіні" colors={{ shadow: 'var(--color-shadow)' }} />
+</ColorPalette>
+
+## Шкала шрифтів
+
+Italiana (`display`) і Birthstone (`script`) не мають кирилиці, тому їхні зразки латиницею. Inter (`body`) і Roboto (`ui`) показані з кирилицею.
+
+<Typeset
+  fontFamily="var(--font-display)"
+  fontSizes={['var(--text-display)']}
+  fontWeight="var(--text-display--font-weight)"
+  sampleText="Portfolio"
+/>
+<Typeset
+  fontFamily="var(--font-script)"
+  fontSizes={['var(--text-script)', 'var(--text-signature)']}
+  fontWeight="var(--text-script--font-weight)"
+  sampleText="UI/UX Designer"
+/>
+<Typeset
+  fontFamily="var(--font-body)"
+  fontSizes={['var(--text-note)']}
+  fontWeight="var(--text-note--font-weight)"
+  sampleText="Привіт! Я дизайнерка інтерфейсів"
+/>
+<Typeset
+  fontFamily="var(--font-ui)"
+  fontSizes={['var(--text-button)', 'var(--text-cta)']}
+  fontWeight="var(--text-button--font-weight)"
+  sampleText="Переглянути роботи"
+/>
+
+Токени розмірів: `display`, `script`, `signature`, `note`, `button`, `cta`. Шрифти: `display`, `script`, `body`, `ui`.
+
+## Радіуси
+
+<div className="flex gap-6 not-prose">
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-24 h-24 bg-accent rounded-control" />
+    <code>rounded-control</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-24 h-24 bg-accent rounded-card" />
+    <code>rounded-card</code>
+  </div>
+</div>
+
+## Пропорції
+
+<div className="flex flex-wrap gap-6">
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-cover" />
+    <code>aspect-cover</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-polaroid" />
+    <code>aspect-polaroid</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-polaroid-photo" />
+    <code>aspect-polaroid-photo</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-torn-title" />
+    <code>aspect-torn-title</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-note" />
+    <code>aspect-note</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-notebook" />
+    <code>aspect-notebook</code>
+  </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-sticker" />
+    <code>aspect-sticker</code>
+  </div>
+</div>
