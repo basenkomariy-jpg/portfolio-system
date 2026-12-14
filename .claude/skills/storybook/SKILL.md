@@ -18,11 +18,17 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
-- Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
-- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
-- Пропорції картинок: `aspect-cover` (обкладинка картки) та інші `--aspect-*` з `@theme`.
+- Кольори фону: `canvas-start`, `canvas-mid`, `canvas-end` (стопи градієнта на десктопі), `canvas-mobile-start`, `canvas-mobile-mid`, `canvas-mobile-low`, `canvas-mobile-end` (стопи на мобільній). Фон сторінки беруть готовим градієнтом, а не окремим стопом. Класи: `bg-canvas-mobile`, `bg-canvas-desktop` (разом: `bg-canvas-mobile md:bg-canvas-desktop`).
+- Кольори поверхонь і ліній: `surface` (картки, аркуш блокнота, фон поля форми), `line-decor` (біла рамка полароїда, лише декор), `line` (розділювачі й рамки карток), `line-field` (межа поля форми), `line-field-hover` (межа поля при наведенні). Класи: `bg-surface`, `border-line-decor`, `border-line`, `border-line-field`, `hover:border-line-field-hover`.
+- Акцент: `accent` (головна кнопка, контур фокуса), `accent-hover`, `accent-active`, `on-accent` (текст на акценті). Класи: `bg-accent`, `hover:bg-accent-hover`, `active:bg-accent-active`, `text-on-accent`, `outline-accent`.
+- Другорядні кнопки: `glass` (заливка), `glass-hover`, `glass-active`. Класи: `bg-glass`, `hover:bg-glass-hover`, `active:bg-glass-active`.
+- Текст, помилка, тінь: `text` (основний текст), `text-muted` (приглушений текст, плейсхолдери, disabled), `danger` (текст помилки і межа поля), `shadow` (колір тіней). Класи: `text-text`, `text-text-muted`, `text-danger`, `border-danger`, `shadow-shadow`.
+- Межа поля форми й кнопки без заливки: `line-field` (контраст не менше 3:1), не `line`.
+- Радіуси: `rounded-control` (кнопки, поля, 6px), `rounded-card` (картки, прямі кути).
+- Розміри тексту: `text-display` (заголовок «Portfolio»), `text-script` (рукописна назва ролі), `text-signature` (рукописний підпис під фото), `text-note` (текст нотатки), `text-button` (другорядні кнопки), `text-cta` (головна кнопка). Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`). Десктопні значення перемикаються самі (`@media (min-width: 48rem)`), окремих класів із `md:` для розміру не треба.
+- Пропорції картинок: `aspect-cover` (обкладинка роботи), `aspect-polaroid` (рамка полароїда), `aspect-polaroid-photo` (фото в полароїді), `aspect-torn-title` (рваний аркуш під «Portfolio»), `aspect-note` (нотатка), `aspect-notebook` (блокнот-фон), `aspect-sticker` (ілюстрація «Designing», лише десктоп).
+- Шрифти: `font-display` (Italiana, заголовок), `font-script` (Birthstone, рукописні написи), `font-body` (Inter, текст нотатки), `font-ui` (Roboto, кнопки й поля). Italiana і Birthstone без кирилиці: український текст ними не набирай.
+- Розкладка, лише для сторінок, не для компонентів: `max-w-page` (ширина контенту), `gap-section` (відстань між великими секціями).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 
 Усе, що є в історіях, документації й компонентах, будується тільки з цього. Заборонено: hex і rgb, стандартні класи Tailwind поза системою (`bg-blue-600`, `text-sm`), значення в квадратних дужках (`p-[13px]`, `h-[150px]`), відступи поза набором. Після скидання стандартної палітри класи `text-white`, `bg-black`, `bg-white` і подібні мовчки перестають працювати: Tailwind не повідомляє про невідомий клас. Тому після кожної зміни перевіряй, що в коді немає класів, яких немає в `@theme`. Якщо історії чи документації потрібен елемент, якого немає в системі, не вигадуй його: перелічи, чого бракує, і запитай студента.
