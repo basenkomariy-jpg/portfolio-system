@@ -29,7 +29,10 @@
 
 ## Компоненти
 
-Заповнимо далі.
+Лежать у `src/components/`, історія поруч (`*.stories.tsx`). Повний опис пропсів і станів: сторінка docs у Storybook.
+
+- **Button** (`@/components/Button`): дія на сторінці чи у формі. `variant`: `primary` (головна) або `secondary`; `size`: `md`, `lg`; `disabled` разом із `disabledReason`. Для переходу на іншу сторінку не брати.
+- **FormField** (`@/components/FormField`): текстове поле з підписом, один рядок. `label` обов'язковий; `error` разом з `errorText`; `disabled`; решта атрибутів `<input>` як є.
 
 ## Правила
 
