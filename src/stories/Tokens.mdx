@@ -12,6 +12,8 @@ import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/bl
   <ColorItem title="canvas (десктоп)" subtitle="canvas-start, canvas-mid, canvas-end" colors={{ start: 'var(--color-canvas-start)', mid: 'var(--color-canvas-mid)', end: 'var(--color-canvas-end)' }} />
   <ColorItem title="canvas (мобільна)" subtitle="canvas-mobile-start, -mid, -low, -end" colors={{ start: 'var(--color-canvas-mobile-start)', mid: 'var(--color-canvas-mobile-mid)', low: 'var(--color-canvas-mobile-low)', end: 'var(--color-canvas-mobile-end)' }} />
   <ColorItem title="surface" subtitle="Картки, аркуш, фон поля" colors={{ surface: 'var(--color-surface)' }} />
+  <ColorItem title="paper" subtitle="Папір картки роботи" colors={{ paper: 'var(--color-paper)' }} />
+  <ColorItem title="grid-line" subtitle="Клітинки паперового фону" colors={{ 'grid-line': 'var(--color-grid-line)' }} />
   <ColorItem title="line" subtitle="Лінії й рамки" colors={{ 'line-decor': 'var(--color-line-decor)', line: 'var(--color-line)', 'line-field': 'var(--color-line-field)', 'line-field-hover': 'var(--color-line-field-hover)' }} />
   <ColorItem title="accent" subtitle="Головна кнопка, фокус" colors={{ accent: 'var(--color-accent)', 'accent-hover': 'var(--color-accent-hover)', 'accent-active': 'var(--color-accent-active)', 'on-accent': 'var(--color-on-accent)' }} />
   <ColorItem title="glass" subtitle="Другорядні кнопки" colors={{ glass: 'var(--color-glass)', 'glass-hover': 'var(--color-glass-hover)', 'glass-active': 'var(--color-glass-active)' }} />
@@ -82,6 +84,14 @@ Italiana (`display`) і Birthstone (`script`) не мають кирилиці, 
     <div className="w-32 h-8 bg-accent rotate-ribbon" />
     <code>rotate-ribbon</code>
   </div>
+  <div className="flex flex-col gap-4 items-center">
+    <div className="w-32 h-8 bg-accent -rotate-card" />
+    <code>-rotate-card</code>
+  </div>
+  <div className="flex flex-col gap-4 items-center">
+    <div className="w-32 h-8 bg-accent rotate-card" />
+    <code>rotate-card</code>
+  </div>
 </div>
 
 ## Відступи
@@ -144,4 +154,19 @@ Italiana (`display`) і Birthstone (`script`) не мають кирилиці, 
     <div className="w-32 bg-accent aspect-sticker" />
     <code>aspect-sticker</code>
   </div>
+  <div className="flex flex-col gap-2 items-center">
+    <div className="w-32 bg-accent aspect-tape" />
+    <code>aspect-tape</code>
+  </div>
+</div>
+
+## Паперовий фон
+
+Клас `paper-grid`: клітинка `grid-cell`, лінії `grid-line`, колір паперу `canvas-start`.
+
+<div className="flex flex-col gap-2 not-prose">
+  <div className="w-full p-12 paper-grid">
+    <div className="size-grid-cell bg-glass" />
+  </div>
+  <code>paper-grid, size-grid-cell</code>
 </div>

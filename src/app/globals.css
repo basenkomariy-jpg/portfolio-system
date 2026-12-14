@@ -25,6 +25,9 @@
 
   --color-surface: #f4f5f7; /* поверхня: картки, аркуш блокнота, фон поля форми */
 
+  --color-paper: #ffffff; /* білий папір картки роботи */
+  --color-grid-line: #c8c8c8; /* лінії клітинок на паперовому фоні: paper-grid */
+
   --color-line-decor: #ffffff; /* біла рамка полароїда, лише декор */
   --color-line: #c9c9cd; /* розділювачі й рамки карток [пропоз.] */
   --color-line-field: #767676; /* межа поля форми [пропоз.] */
@@ -107,6 +110,7 @@
 
   /* ---------- Нахил ---------- */
   --rotate-ribbon: 7deg; /* стрічки головної кнопки: rotate-ribbon і -rotate-ribbon */
+  --rotate-card: 3deg; /* нахил картки роботи: rotate-card і -rotate-card */
 
   /* ---------- Пропорції ---------- */
   /* Мобільні значення; десктоп нижче. */
@@ -117,6 +121,10 @@
   --aspect-note: 7 / 6; /* нотатка з текстом, десктоп 5 / 4 */
   --aspect-notebook: 2 / 3; /* блокнот-фон, десктоп 3 / 2 */
   --aspect-sticker: 4 / 3; /* ілюстрація «Designing», лише десктоп */
+  --aspect-tape: 19 / 6; /* смужка скотчу на картці роботи: aspect-tape */
+
+  /* ---------- Паперовий фон ---------- */
+  --spacing-grid-cell: 4.5rem; /* сторона клітинки, 72px */
 
   /* ---------- Розкладка сторінки ---------- */
   /* Лише для сторінок, не для компонентів. */
@@ -129,6 +137,18 @@
   --font-script: var(--font-birthstone), cursive; /* рукописні написи (Birthstone) */
   --font-body: var(--font-inter), sans-serif; /* текст нотатки (Inter) */
   --font-ui: var(--font-roboto), sans-serif; /* кнопки й поля (Roboto) */
+}
+
+/*
+  Папір у клітинку: колір canvas-start і лінії grid-line. Фон повторюється,
+  тому сам тягнеться донизу, коли блок росте.
+*/
+@utility paper-grid {
+  background-color: var(--color-canvas-start);
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: var(--spacing-grid-cell) var(--spacing-grid-cell);
 }
 
 /* Десктопні значення токенів (від md, 48rem) */
