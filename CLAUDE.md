@@ -21,9 +21,11 @@
 - **Текст (`--text-*`, з `--line-height`, `--letter-spacing`, `--font-weight`):** `display`, `script`, `signature`, `note`, `button`, `cta`.
 - **Шрифти (`--font-*`):** `display` (Italiana), `script` (Birthstone), `body` (Inter), `ui` (Roboto). Italiana і Birthstone без кирилиці, тільки latin.
 - **Радіуси (`--radius-*`):** `control` (6px, кнопки й поля), `card` (0px).
+- **Тіні (`--shadow-*`):** `raised` (підняті елементи, кнопки; колір `shadow`).
+- **Нахил (`--rotate-*`):** `ribbon` (7°, стрічки головної кнопки).
 - **Пропорції (`--aspect-*`):** `cover`, `polaroid`, `polaroid-photo`, `torn-title`, `note`, `notebook`, `sticker`.
 - **Лише для сторінок, не для компонентів:** `--container-page` (ширина контенту), `--spacing-section` (відстань між секціями).
-- **Відступи:** окремих токенів немає, лише кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), наприклад `p-4`.
+- **Відступи:** окремих токенів немає, лише кроки Tailwind 2, 3, 4, 6, 8, 12 (8, 12, 16, 24, 32, 48 px), наприклад `p-4`.
 
 ## Компоненти
 
