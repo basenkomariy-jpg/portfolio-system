@@ -35,6 +35,7 @@
 - **Button** (`@/components/Button`): дія на сторінці чи у формі. `variant`: `primary` (головна), `secondary` або `text` (підкреслений текст без плашки, як «View project» на картці); `size`: `md`, `lg`; `disabled` разом із `disabledReason`. Для переходу на іншу сторінку не брати.
 - **FormField** (`@/components/FormField`): текстове поле з підписом, один рядок. `label` обов'язковий; `error` разом з `errorText`; `disabled`; решта атрибутів `<input>` як є.
 - **WorkCard** (`@/components/WorkCard`): картка роботи, уся є посиланням на кейс. `cover` (з `src/assets`), `category` (рукописна, лише латиниця), `title`, `href` обов'язкові; `linkLabel`; `tilt`: `left` або `right`. Класти на `paper-grid`, кнопку під картками ставити у звичайному потоці.
+- **Navigation** (`@/components/Navigation`): головне меню сайту, один раз угорі сторінки. `items` (список `{ label, href }`, за замовчуванням About, Skills, Works, Contact), `activeHref` (`href` активного пункту), `menuLabel`. На вузькому екрані згортається в кнопку; відкрите меню лежить поверх контенту й закривається Escape.
 
 ## Правила
 
