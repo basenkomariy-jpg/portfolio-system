@@ -25,8 +25,8 @@ const description = `
 ### Стани
 
 - **default**: вигляд варіанта.
-- **hover**: у primary стрічки \`accent-hover\`, у secondary заливка \`glass-hover\`, у text колір \`accent-hover\`.
-- **active** (натискання): \`accent-active\` або \`glass-active\` (у text колір \`accent-active\`).
+- **hover**: у primary стрічки \`accent-hover\`, у secondary заливка \`glass-hover\`, у text з'являється заливка \`glass\`, а колір стає \`accent-hover\`.
+- **active** (натискання): \`accent-active\` або \`glass-active\` (у text заливка \`glass-active\` і колір \`accent-active\`).
 - **focus**: контур \`accent\` з відступом від краю, видно лише під час роботи з клавіатури. Натисніть Tab.
 - **disabled**: текст \`text-muted\`; стрічки primary стають \`line\`, secondary стає \`surface\` з межею \`line\`; text лишається підкресленим. Кнопка має \`aria-disabled\`, а не атрибут \`disabled\`, тому лишається у фокусі. Натискання й відправлення форми заблоковані. Пояснення \`disabledReason\` показується під кнопкою і зв'язане з нею через \`aria-describedby\`.
 

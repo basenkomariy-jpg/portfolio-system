@@ -28,16 +28,17 @@ const description = `
 ### Стани
 
 - **default**: аркуш \`paper\`, скотч \`glass\`.
-- **hover**: тінь \`shadow-raised\`, напис внизу стає \`accent-hover\`.
+- **hover**: тінь \`shadow-raised\`, напис внизу отримує заливку \`glass\` і колір \`accent-hover\`.
+- **active** (натискання): аркуш стає \`surface\` і втрачає тінь, напис отримує \`glass-active\` і \`accent-active\`.
 - **focus**: контур \`accent\` всередині білих полів, видно лише під час роботи з клавіатури. Натисніть Tab.
 
 Довший текст розширює аркуш донизу. Те, що стоїть під картками, зсувається й не перекривається.
 
 ### Токени
 
-- Кольори: \`paper\`, \`glass\`, \`accent\`, \`accent-hover\`, \`text\`.
+- Кольори: \`paper\`, \`surface\`, \`glass\`, \`glass-active\`, \`accent\`, \`accent-hover\`, \`text\`.
 - Текст: \`text-script\` з \`font-script\` (тип), \`text-note\` з \`font-body\` (назва), \`text-button\` з \`font-ui\` (напис внизу, вигляд як у \`Button\` \`variant="text"\`).
-- Кути: \`rounded-card\`.
+- Кути: \`rounded-card\`, \`rounded-control\` (заливка напису).
 - Тінь: \`shadow-raised\`.
 - Нахил: \`rotate-card\`.
 - Пропорції: \`aspect-cover\` (обкладинка, обрізається знизу), \`aspect-tape\` (скотч).

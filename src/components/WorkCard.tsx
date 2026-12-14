@@ -6,7 +6,7 @@ import { textLook } from "./buttonStyles";
 // Відступ p-4 дає білі поля навколо обкладинки. Контур фокуса стоїть усередині
 // цих полів, тому його контраст не залежить від фону сторінки під карткою.
 const base =
-  "group relative flex w-full flex-col gap-4 rounded-card bg-paper p-4 text-text hover:shadow-raised focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent";
+  "group relative flex w-full flex-col gap-4 rounded-card bg-paper p-4 text-text hover:shadow-raised active:bg-surface active:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent";
 
 const tilts = { left: "-rotate-card", right: "rotate-card" };
 
@@ -48,7 +48,7 @@ export function WorkCard({
       <div className="flex flex-col gap-2 px-2">
         <p className="font-script text-script">{category}</p>
         <h3 className="font-body text-note wrap-anywhere">{title}</h3>
-        <span className={`self-end font-ui text-button ${textLook} group-hover:text-accent-hover`}>
+        <span className={`self-end rounded-control px-2 py-2 font-ui text-button ${textLook} group-hover:bg-glass group-hover:text-accent-hover group-active:bg-glass-active group-active:text-accent-active`}>
           {linkLabel}
         </span>
       </div>

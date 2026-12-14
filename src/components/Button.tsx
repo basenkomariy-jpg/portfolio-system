@@ -19,7 +19,7 @@ const variants = {
   primary: "cursor-pointer border-transparent text-on-accent",
   secondary:
     "cursor-pointer border-line-field bg-glass text-text shadow-raised hover:bg-glass-hover active:bg-glass-active",
-  text: `cursor-pointer border-transparent ${textLook} hover:text-accent-hover active:text-accent-active`,
+  text: `cursor-pointer border-transparent ${textLook} hover:bg-glass hover:text-accent-hover active:bg-glass-active active:text-accent-active`,
 };
 
 const disabledVariants = {
