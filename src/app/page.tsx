@@ -1,7 +1,13 @@
-﻿export default function Home() {
+﻿import { Hero } from "./Hero";
+
+export default function Home() {
   return (
     <main>
-      <h1>Portfolio</h1>
+      <Hero />
+      {/* Цілі кнопок першого екрана. Вміст зʼявиться з наступними екранами. */}
+      <section id="about" />
+      <section id="works" />
+      <section id="contact" />
     </main>
   );
 }

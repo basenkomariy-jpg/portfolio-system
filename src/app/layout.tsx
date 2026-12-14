@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="uk"
+      lang="en"
       className={`${italiana.variable} ${birthstone.variable} ${inter.variable} ${roboto.variable}`}
     >
       <body>{children}</body>
