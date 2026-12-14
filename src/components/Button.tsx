@@ -11,7 +11,7 @@ const textSizes = { md: "text-button", lg: "text-cta" };
 // secondary: відступи самої плашки.
 const paddings = {
   primary: { md: "px-8 py-6", lg: "px-8 py-6" },
-  secondary: { md: "px-8 py-3 md:px-12", lg: "px-8 py-4 md:px-12" },
+  secondary: { md: "px-8 py-3", lg: "px-8 py-4" },
   text: { md: "px-2 py-2", lg: "px-2 py-3" },
 };
 
@@ -88,7 +88,7 @@ export function Button({
         onClick={handleClick}
       >
         {variant === "primary" ? (
-          <span className="relative block px-8 py-3 md:px-12">
+          <span className="relative block px-8 py-3">
             <span aria-hidden="true" className={`${ribbonClasses} -translate-x-3 -rotate-ribbon`} />
             <span aria-hidden="true" className={`${ribbonClasses} translate-x-3 rotate-ribbon`} />
             <span className="relative px-3">{children}</span>
