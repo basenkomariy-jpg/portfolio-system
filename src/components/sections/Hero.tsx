@@ -7,7 +7,7 @@ import photo from "@/assets/hero-photo.webp";
 import sticker from "@/assets/hero-sticker.svg";
 import titleDesktop from "@/assets/hero-title-desktop.webp";
 import titleMobile from "@/assets/hero-title-mobile.webp";
-import { SectionButton } from "./SectionButton";
+import { SectionButton } from "@/app/SectionButton";
 
 // На телефоні папір гладкий і крізь кнопку нічого не просвічує, тому скло
 // показуємо білим краєм і відблиском. На десктопі скляний вигляд дає клітинка під кнопкою.
@@ -21,7 +21,7 @@ const mobileGlass =
 // Картинки-папір декоративні, тому alt порожній.
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-dvh justify-center overflow-hidden bg-canvas-mobile px-4 py-12 md:h-dvh md:min-h-0 md:items-center md:bg-canvas-desktop md:p-0">
+    <section id="cover" className="relative isolate flex min-h-dvh justify-center overflow-hidden bg-canvas-mobile px-4 py-12 md:h-dvh md:min-h-0 md:items-center md:bg-canvas-desktop md:p-0">
       <div className="relative mt-12 flex w-full self-start md:self-center flex-col items-center gap-6 pt-8 md:m-0 md:block md:h-256 md:w-360 md:shrink-0 md:p-0 md:[--fit:min(1,tan(atan2(100vw,1320px)),tan(atan2(100dvh,900px)))] md:[zoom:var(--fit)]">
         {/*
           Мобільний блокнот тягнеться за вмістом: його нижній край на 24px нижче листка.
