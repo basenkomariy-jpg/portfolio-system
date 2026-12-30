@@ -148,4 +148,5 @@
 ## Посилання
 
 - План сайту: [docs/plan.md](docs/plan.md)
+- Опис головної сторінки (секції, поведінка на ширинах, відкриті питання): [docs/homepage.md](docs/homepage.md)
 - Storybook: локально http://localhost:6006 (`npm run storybook`); сторінка токенів `src/stories/Tokens.mdx` (`Foundations/Tokens`).
